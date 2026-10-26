@@ -65,6 +65,11 @@
     "hash": "sha256-aMzT/G5gg8ME2xvUAOMQARoLaJObNGVFZHgZgnrY1Z4="
   },
   {
+    "pname": "Avalonia.Fonts.Inter",
+    "version": "12.0.5",
+    "hash": "sha256-EI82xrrDWcVGt5JX+2ZUWoRo4NNbYIyDUhRvM4fqrW4="
+  },
+  {
     "pname": "Avalonia.FreeDesktop",
     "version": "12.0.5",
     "hash": "sha256-q6BDZAWLzUPuInvfboYDLLgt9jwhNIEs5mPhBs8gf80="
@@ -78,6 +83,11 @@
     "pname": "Avalonia.HarfBuzz",
     "version": "12.0.5",
     "hash": "sha256-FgY6s431S2Kn7EQyeLQ4FzKcfZdcWsWUuhsreEplYPs="
+  },
+  {
+    "pname": "Avalonia.Headless",
+    "version": "12.0.5",
+    "hash": "sha256-FmBUygEP1qucjeUqs2rG5JGaMdybUAxisQmaf5Hct3s="
   },
   {
     "pname": "Avalonia.Native",

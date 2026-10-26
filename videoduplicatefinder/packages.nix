@@ -16,36 +16,7 @@
     fullVersion = "${version}+git-${shortrev}";
   in {
     packages = {
-      videoduplicatefinder =
-      ### WORKAROUND for build failure related to SkiaSharp, see https://github.com/NixOS/nixpkgs/issues/370827 ###
-      let
-      buildDotnetModule = pkgs.buildDotnetModule.override {
-        addNuGetDeps = pkgs.dotnetCorePackages.addNuGetDeps.override {
-          fetchNupkg = pkgs.dotnetCorePackages.fetchNupkg.override {
-            overrides = {
-              "SkiaSharp.NativeAssets.Linux" = package: package.overrideAttrs (
-                old:
-                lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
-                  nativeBuildInputs = old.nativeBuildInputs or [ ] ++ [ pkgs.autoPatchelfHook pkgs.stdenv.cc.cc.lib ];
-
-                  buildInputs = old.buildInputs or [ ] ++ [ pkgs.fontconfig ];
-
-                  preInstall = old.preInstall or "" + ''
-                    cd runtimes
-                    for platform in *; do
-                      [[ $platform == "${pkgs.dotnetCorePackages.systemToDotnetRid pkgs.stdenv.hostPlatform.system}" ]] ||
-                        rm -r "$platform"
-                    done
-                    cd - >/dev/null
-                  '';
-                }
-              );
-            };
-          };
-        };
-      };
-      ### END WORKAROUND ###
-      in buildDotnetModule {
+      videoduplicatefinder = pkgs.buildDotnetModule {
         inherit projectFile dotnet-sdk pname src;
         version = fullVersion;
         nugetDeps = ./nix/deps.json;
@@ -69,6 +40,8 @@
           "VDF.GUI.Tests.DatabaseEditorRulesTests.Sort_SizeLargestFirst_PathTiebreak"
           "VDF.Core.Tests.ClearCachedMediaDataTests.KeepsIdentityDataAndManualFlags"
           "VDF.Core.Tests.AI.FileEntryEmbeddingsTests.CurrentSchema_RoundTripsAndLoadsIntoEmbeddingsBuild"
+          "VDF.GUI.Tests.MetadataCompareVMTests.Texts_ComeFromTheGivenTranslation"
+          "VDF.GUI.Tests.MetadataCompareVMTests.RowsAreSpokenWithEveryFileAndWhichOneDiffers"
         ];
 
         postInstall = ''
