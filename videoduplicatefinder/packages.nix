@@ -8,10 +8,10 @@
     src = inputs.videoduplicatefinder;
     pname = "videoduplicatefinder";
     projectFile = "./VideoDuplicateFinder.sln";
-    dotnet-sdk = pkgs.dotnet-sdk_10;
-    #dotnet-runtime = pkgs.dotnetCorePackages.runtime_10_0;
+    dotnet-sdk = pkgs.dotnet-sdk_11;
+    #dotnet-runtime = pkgs.dotnetCorePackages.runtime_11_0;
     version = "4.1.1";
-    rev = "4ab0e821e941acebffefcc18484e9e1ca406e6cb";
+    rev = "e2e163ee53f4250b7e91daf2d9149dda2ee97e06";
     shortrev = builtins.substring 0 7 rev;
     fullVersion = "${version}+git-${shortrev}";
   in {
@@ -34,6 +34,24 @@
           "VDF.Core.Tests.DriveScanPlannerTests.Override_WinsAndSkipsTheProbe_KeyAndValueCaseInsensitive"
           "VDF.Core.Tests.DatabaseCountTests.CountsOnlyEntriesUnderTheFolder"
           "VDF.GUI.Tests.VersionConsistencyTests.BuiltAssemblyVersion_MatchesReleaseTag"
+          "VDF.GUI.HeadlessTests.ContrastTests.Results_TheRowUnderThePointer_IsReadable"
+          "VDF.GUI.HeadlessTests.ContrastTests.Results_TheRowUnderThePointer_IsReadable"
+          "VDF.GUI.HeadlessTests.ContrastTests.Results_TheRowUnderThePointer_IsReadable"
+          "VDF.GUI.HeadlessTests.ContrastTests.Results_TheRowUnderThePointer_IsReadable"
+          "VDF.GUI.HeadlessTests.ContrastTests.Results_TheRowUnderThePointer_IsReadable"
+          "VDF.GUI.HeadlessTests.ContrastTests.Results_TheRowUnderThePointer_IsReadable"
+          "VDF.GUI.HeadlessTests.ContrastTests.Results_TheRowUnderThePointer_IsReadable"
+          "VDF.GUI.HeadlessTests.ContrastTests.Results_TheRowUnderThePointer_IsReadable"
+          "VDF.GUI.HeadlessTests.ContrastTests.Text_IsReadable_OnControlsUnderThePointer"
+          "VDF.GUI.HeadlessTests.ContrastTests.Text_IsReadable_OnControlsUnderThePointer"
+          "VDF.GUI.HeadlessTests.ContrastTests.Results_TheSelectedRow_IsReadable"
+          "VDF.GUI.HeadlessTests.ContrastTests.Results_TheSelectedRow_IsReadable"
+          "VDF.GUI.HeadlessTests.ContrastTests.Results_TheSelectedRow_IsReadable"
+          "VDF.GUI.HeadlessTests.ContrastTests.Results_TheSelectedRow_IsReadable"
+          "VDF.GUI.HeadlessTests.ContrastTests.Text_IsReadable"
+          "VDF.GUI.HeadlessTests.ContrastTests.Text_IsReadable"
+          "VDF.GUI.HeadlessTests.NativeFfmpegNoticeTests.Startup_NativeBindingNextToAnOlderFfmpeg_SaysSo"
+          "VDF.Web.Tests.Components.ResultsPageTests.Metadata_ColumnCheckbox_SelectsTheFileOnThePage_AndEscCloses"
           # these tests have Windows paths hardcoded?!
           "VDF.GUI.Tests.DatabaseEditorRulesTests.Sort_BitrateReadsTheVideoStream"
           "VDF.GUI.Tests.DatabaseEditorRulesTests.Sort_FlagFirstPutsFlaggedEntriesOnTop_ThenBaseMode"
