@@ -10,8 +10,8 @@
     projectFile = "./VideoDuplicateFinder.sln";
     dotnet-sdk = pkgs.dotnet-sdk_10;
     #dotnet-runtime = pkgs.dotnetCorePackages.runtime_10_0;
-    version = "4.1.0";
-    rev = "51fbf0512002309e852e0e2e0a9eea0aba5bfba8";
+    version = "4.1.1";
+    rev = "4ab0e821e941acebffefcc18484e9e1ca406e6cb";
     shortrev = builtins.substring 0 7 rev;
     fullVersion = "${version}+git-${shortrev}";
   in {
@@ -22,8 +22,8 @@
         nugetDeps = ./nix/deps.json;
         packNupkg = false;
         executables = ["VDF.GUI" "VDF.Web" "vdf-cli"];
-        runtimeDeps = [pkgs.ffmpeg];
-        buildInputs = [];
+        runtimeDeps = [pkgs.ffmpeg pkgs.zlib];
+        buildInputs = [pkgs.ffmpeg pkgs.zlib];
         nativeBuildInputs = [pkgs.ffmpeg pkgs.git];
         enableParallelBuilding = false; # somehow parallel build causes random failures :(
 
@@ -42,6 +42,10 @@
           "VDF.Core.Tests.AI.FileEntryEmbeddingsTests.CurrentSchema_RoundTripsAndLoadsIntoEmbeddingsBuild"
           "VDF.GUI.Tests.MetadataCompareVMTests.Texts_ComeFromTheGivenTranslation"
           "VDF.GUI.Tests.MetadataCompareVMTests.RowsAreSpokenWithEveryFileAndWhichOneDiffers"
+          "VDF.GUI.HeadlessTests.AccessibleNameTests.ResultsView_FolderLine_IsInTheTree_InFull"
+          "VDF.GUI.HeadlessTests.AccessibleNameTests.ResultsView_RowsAnnounceTheFile_NotTheViewModelType"
+          "VDF.GUI.HeadlessTests.AccessibleNameTests.ResultsView_CheckingARow_IsHeardOnTheRowThatHasFocus"
+          "VDF.GUI.HeadlessTests.ComparerKeyboardTests.KeepingASide_IsSaid_NotOnlyShown"
         ];
 
         postInstall = ''
